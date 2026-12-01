@@ -1,0 +1,13 @@
+# Single source of truth for model experiments. Its sha256 is stored in every ledger row.
+seeds: [11, 22, 33, 44, 55]
+split: {train: 0.70, val: 0.15, test: 0.15, seed: 13, prompt_dup_threshold: 0.8, code_dup_threshold: 0.8}
+models:
+  prompt_encoder: distilbert-base-uncased
+  code_encoder: microsoft/codebert-base
+  llm_probe: {hf_id: "REPLACE_WITH_OPEN_WEIGHT_CODE_LLM", layer: -1}   # M6: choose after license/compute check (docs/RELATED_WORK.md)
+train: {max_len: 256, batch_size: 16, epochs: 6, lr: 3.0e-5, weight_decay: 0.01, patience: 2, head_hidden: 256, kd_lambda: 0.5, oof_folds: 5}
+# Targets are SEPARATE dimensions. No hand-set composite weights.
+targets:
+  pass_rate: {kind: binomial, k_col: n_pass, n_col: n_gen}          # needs tests + repeated generations
+  maintainability: {kind: gaussian, col: maintainability_index}
+  security_risk: {kind: gaussian, col: security_risk_level}

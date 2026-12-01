@@ -1,0 +1,14 @@
+# Related work and justification for M6/M7
+**Caveat:** found via search snippets on 2026-12-01 and *not read in full*. Read each paper, check venue/peer-review status, and verify every number before citing. Reported figures are the authors', not mine.
+| Work (arXiv/venue) | Relevance | Use here |
+|---|---|---|
+| "Code Correctness Is Linearly Decodable from LLM Hidden States Before Generation" (2606.14530) | Linear probe on last-prompt-token hidden state predicts first-attempt correctness (authors report AUC≈0.88 on 444 tasks, with a length/confound control) | **M6** design; copy its confound-control idea (control for prompt length) |
+| "LLMs Encode Their Failures: Predicting Success from Pre-Generation Activations" (ICLR 2026) | same family, general reasoning/code | M6 baseline; supports probing on frozen model |
+| TaskEval (2407.21227), Tambon et al. | Task difficulty for code LLMs with item-response-theory; single prompt is limiting | per-prompt difficulty feature; justifies repeated-generation targets |
+| "The Complexity Kink: prompt-side structural complexity index" (2609.19616) | prompt-side index kept *separate from correctness*; 21 models × prompts; ICC reported | cross-model design + keep dimensions separate; candidate prompt features for M1/M7 |
+| Predicting LLM performance from prompt linguistic features (2608.27621) | linguistic features + regression predict LLM performance (requirements eng.) | strengthens M1 baseline; justifies interpretable features |
+| Uncertainty estimation for code correctness (2502.11620); characteristics of code-gen errors (2406.08731) | post-generation uncertainty / error taxonomy | contrast: CodeLens is *pre*-generation; use taxonomy for error analysis |
+**M6** = frozen open-weight code LLM, last-token + mean hidden state, ridge/logistic probe (cheap, strong, literature-backed). Pick the checkpoint by licence (check each size's licence), VRAM, and that it is *not* the generator being predicted when testing cross-model transfer.
+**M7** = M5 + multi-task Binomial/heteroscedastic heads + OOF distillation (as in `train_text.py`). Any additional idea (e.g. concatenating M6 embeddings, generator-ID conditioning) must be added to the pre-registration before test evaluation. M7 is a hypothesis, not a result.
+**Fairness:** identical splits/seeds/targets; tuning budget equalised (same number of hyper-parameter trials per model, on val only); report params, latency, memory next to accuracy.
+**Ablation grid:** prompt-only vs prompt+code (M2/M5 vs M4); KD vs none (M5 vs M2); ACQP-only vs multi-dim targets; target definitions (pass-rate vs ≥τ tier vs execution-only); prompt representation (features vs TF-IDF vs encoder vs LLM embedding); leave-one-metric-out on quality dimensions; train-on-generator-A/test-on-B (WildChat `model` field gives GPT-3.5 vs GPT-4 for free; controlled study adds open models); Python→JavaScript transfer (needs a JS labeller; ESLint as in original, only if time).

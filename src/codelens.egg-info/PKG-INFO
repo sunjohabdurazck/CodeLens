@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: codelens
+Version: 0.1.0
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pandas
+Requires-Dist: scikit-learn
+Requires-Dist: pyyaml
+Requires-Dist: radon
+Requires-Dist: pylint
+Requires-Dist: bandit
+Provides-Extra: ml
+Requires-Dist: torch; extra == "ml"
+Requires-Dist: transformers; extra == "ml"
+Requires-Dist: datasets; extra == "ml"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pre-commit; extra == "dev"
+Requires-Dist: detect-secrets; extra == "dev"
+Requires-Dist: pip-audit; extra == "dev"
+Requires-Dist: ruff; extra == "dev"

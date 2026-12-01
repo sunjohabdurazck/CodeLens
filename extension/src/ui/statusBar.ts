@@ -6,42 +6,28 @@ export function initStatusBar(context: vscode.ExtensionContext): vscode.StatusBa
   statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   statusBarItem.command = "codelens.scorePrompt";
   statusBarItem.text = "$(sparkle) CodeLens";
-  statusBarItem.tooltip = "Select a prompt and click to estimate AI code-quality";
   statusBarItem.show();
   context.subscriptions.push(statusBarItem);
   return statusBarItem;
 }
 
 /**
- * Score bands are placeholders until the real ACQP distribution on the
- * mined+labeled corpus tells us what "good"/"fair"/"weak" actually mean
- * for this dataset. Update these three thresholds once results/metrics/
- * has real percentiles -- don't present these as validated cutoffs in
- * the report as-is.
+ * BUG FIX: the original used 0-1 thresholds (0.7/0.4) here while scorePanel.ts and the model use a 0-10 scale,
+ * so any score >= 0.7 (i.e. almost all of them, e.g. the student's ~2.7) showed "Strong prompt" in the status bar
+ * while the panel said "Weak". All display logic now goes through this single function on a 0-1 expected-pass-rate scale.
+ * Band cut-offs are PLACEHOLDERS until calibrated on held-out data; the UI says "estimate", never "quality".
  */
-const SCORE_BANDS: [number, string, string][] = [
-  [0.7, "$(check)", "Strong prompt"],
-  [0.4, "$(warning)", "Could be more specific"],
-  [0, "$(error)", "Likely to produce weak code"],
-];
-
-export function showScore(score: number) {
-  const [, icon, label] = SCORE_BANDS.find(([threshold]) => score >= threshold)!;
-  statusBarItem.text = `${icon} CodeLens: ${score.toFixed(2)}`;
-  statusBarItem.tooltip = `${label} (estimated quality: ${score.toFixed(2)})`;
+export function band(p: number): { icon: string; label: string } {
+  if (p >= 0.7) return { icon: "$(check)", label: "Likely to work" };
+  if (p >= 0.4) return { icon: "$(warning)", label: "Uncertain" };
+  return { icon: "$(error)", label: "Likely to need fixes" };
 }
 
-export function showError(message: string) {
-  statusBarItem.text = "$(alert) CodeLens: error";
-  statusBarItem.tooltip = message;
+export function showScore(p: number, lo?: number, hi?: number) {
+  const { icon, label } = band(p);
+  const range = lo !== undefined && hi !== undefined ? ` (${(lo * 100).toFixed(0)}-${(hi * 100).toFixed(0)}%)` : "";
+  statusBarItem.text = `${icon} CodeLens: ${(p * 100).toFixed(0)}%${range}`;
+  statusBarItem.tooltip = `${label}. Estimated chance generated code passes checks; an estimate, not a guarantee.`;
 }
-
-export function showLoading() {
-  statusBarItem.text = "$(sync~spin) CodeLens: scoring...";
-  statusBarItem.tooltip = "Contacting the scoring server";
-}
-
-export function resetStatusBar() {
-  statusBarItem.text = "$(sparkle) CodeLens";
-  statusBarItem.tooltip = "Select a prompt and click to estimate AI code-quality";
-}
+export function showError(message: string) { statusBarItem.text = "$(alert) CodeLens: error"; statusBarItem.tooltip = message; }
+export function showLoading() { statusBarItem.text = "$(sync~spin) CodeLens: scoring..."; }

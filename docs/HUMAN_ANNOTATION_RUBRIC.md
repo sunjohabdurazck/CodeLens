@@ -1,0 +1,4 @@
+# Human annotation rubric
+Raters: ≥2 independent (3 preferred), programming-literate, blind to model scores/each other. 20-item calibration round discussed then discarded. Sample: stratified random ≥ TODO items (size so Krippendorff α CI half-width ≤ 0.1).
+Rate each 1–5 (anchor examples to be written in calibration): **Correctness** (1 wrong/crashes … 5 fully meets the prompt incl. edge cases); **Readability** (naming, structure, comments); **Maintainability** (modularity, duplication, testability); **Security** (1 clearly exploitable … 5 no issue seen; N/A allowed). Free-text justification mandatory for 1–2.
+Analysis: weighted Cohen's κ per pair, Krippendorff α per dimension (`evaluation/human_validation.py`); Spearman between each automated dimension and mean human rating; composite only via `fit_composite` with group CV. Disagreements ≥2 points adjudicated by a third rater; report pre-adjudication agreement.
