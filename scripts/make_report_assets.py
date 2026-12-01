@@ -11,19 +11,16 @@ Writes:
     results/tables/*.csv
     results/figures/*.png
 """
-import csv
 import json
-from collections import Counter
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from src.config import (PROCESSED_DIR, RESULTS_DIR, METRICS_DIR,
-                        TABLES_DIR, FIGURES_DIR)
-
+from src.config import FIGURES_DIR, METRICS_DIR, PROCESSED_DIR, TABLES_DIR
 
 # ---------------------------------------------------------------- loaders
 

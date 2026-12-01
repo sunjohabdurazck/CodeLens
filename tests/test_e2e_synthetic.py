@@ -1,6 +1,10 @@
 """End-to-end CPU smoke test on SYNTHETIC conversations (not research data): build -> baselines -> evaluate."""
-import json, random, subprocess, sys
+import json
+import random
+import subprocess
+import sys
 from pathlib import Path
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]

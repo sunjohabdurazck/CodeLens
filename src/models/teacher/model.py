@@ -1,7 +1,7 @@
 ﻿"""
 Joint teacher model: DistilBERT (prompt) + CodeBERT (code).
 """
-import torch.nn as nn
+from torch import nn
 from transformers import AutoModel, AutoTokenizer
 
 PROMPT_ENCODER = "distilbert-base-uncased"

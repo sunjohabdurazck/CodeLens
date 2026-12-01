@@ -1,9 +1,16 @@
 import random
 
-import pytest
-
-from codelens.data.dedup import cluster_near_duplicates, cross_split_leaks, normalise_identifiers
-from codelens.data.extract import classify_task, detect_language, extract_code_blocks, iter_pairs
+from codelens.data.dedup import (
+    cluster_near_duplicates,
+    cross_split_leaks,
+    normalise_identifiers,
+)
+from codelens.data.extract import (
+    classify_task,
+    detect_language,
+    extract_code_blocks,
+    iter_pairs,
+)
 from codelens.data.split import repeated_group_kfold, split_records, verify_no_leakage
 
 

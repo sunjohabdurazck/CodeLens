@@ -7,7 +7,6 @@ import datetime
 import json
 import logging
 from pathlib import Path
-from typing import Optional
 
 from datasets import load_dataset
 
@@ -72,7 +71,7 @@ def load_samples(
     return count
 
 
-def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Télécharge un échantillon d'un corpus Hugging Face en JSONL.")
     parser.add_argument("--dataset", choices=sorted(DATASET_IDS.keys()), required=True)
     parser.add_argument("--out", required=True, type=Path, help="Répertoire de sortie")

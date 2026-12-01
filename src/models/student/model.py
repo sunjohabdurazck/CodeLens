@@ -1,7 +1,7 @@
 ﻿"""
 Prompt-only student model for distillation.
 """
-import torch.nn as nn
+from torch import nn
 from transformers import AutoModel
 
 PROMPT_ENCODER = "distilbert-base-uncased"

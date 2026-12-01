@@ -3,6 +3,7 @@ ACQP - Automated Code Quality Proxy computation.
 """
 from src.labeling.static_analysis import analyze_python
 
+
 def compute_acqp(code: str, language: str) -> dict:
     if language.lower() in ("python", "py"):
         features = analyze_python(code)

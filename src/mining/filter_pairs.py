@@ -6,9 +6,9 @@ import argparse
 import json
 import logging
 import re
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Iterator, Optional
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -102,7 +102,7 @@ def run(in_path: Path, out_path: Path, min_code_length: int = DEFAULT_MIN_CODE_L
     return count
 
 
-def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Extrait les paires prompt/code d'un fichier de conversations JSONL.")
     parser.add_argument("--in", dest="in_path", required=True, type=Path, help="Fichier JSONL d'entrée")
     parser.add_argument("--out", dest="out_path", required=True, type=Path, help="Fichier JSONL de sortie")

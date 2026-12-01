@@ -21,13 +21,12 @@ import math
 import random
 import time
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 import pandas as pd
 import torch
-import torch.nn as nn
 import yaml
+from torch import nn
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
 
@@ -41,7 +40,7 @@ def set_determinism(seed: int) -> None:
 
 # ----------------------------------------------------------------------------- data ---------
 class RecordDataset(Dataset):
-    def __init__(self, df: pd.DataFrame, targets: dict, teacher: Optional[pd.DataFrame] = None):
+    def __init__(self, df: pd.DataFrame, targets: dict, teacher: pd.DataFrame | None = None):
         self.df, self.targets = df.reset_index(drop=True), targets
         self.teacher = None if teacher is None else teacher.set_index("record_id")
 
@@ -133,7 +132,7 @@ def to_device(b, dev):
 
 # ----------------------------------------------------------------------------- fit -----------
 def fit_and_predict(cfg: dict, mode: str, train_df: pd.DataFrame, eval_dfs: dict[str, pd.DataFrame], seed: int,
-                    teacher_oof: Optional[pd.DataFrame] = None, kd_lambda: float = 0.0, log=print) -> dict[str, pd.DataFrame]:
+                    teacher_oof: pd.DataFrame | None = None, kd_lambda: float = 0.0, log=print) -> dict[str, pd.DataFrame]:
     set_determinism(seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     targets = cfg["targets"]

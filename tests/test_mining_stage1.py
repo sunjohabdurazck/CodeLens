@@ -1,6 +1,6 @@
-from src.mining.remove_pii import scrub
 from src.mining.deduplicate import deduplicate, jaccard, shingles
-from src.mining.filter_classifier import train, SEED_EXAMPLES
+from src.mining.filter_classifier import SEED_EXAMPLES, train
+from src.mining.remove_pii import scrub
 
 
 def test_scrub_redacts_email():

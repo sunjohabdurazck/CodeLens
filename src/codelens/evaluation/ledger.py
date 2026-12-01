@@ -20,7 +20,6 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
 
 
 def sha256_file(path: str | Path) -> str:
@@ -46,7 +45,7 @@ class Ledger:
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def record(self, name: str, value: float, predictions: str, config: str, seed: int, split: str,
-               ci: Optional[tuple[float, float]] = None, note: str = "") -> dict:
+               ci: tuple[float, float] | None = None, note: str = "") -> dict:
         row = {
             "name": name, "value": value, "ci95": list(ci) if ci else None, "split": split, "seed": seed,
             "predictions_file": predictions, "predictions_sha256": sha256_file(predictions),

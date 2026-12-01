@@ -29,8 +29,8 @@ from __future__ import annotations
 import hashlib
 import math
 import re
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Callable, Iterable, Optional
 
 CREDENTIAL = "credential"
 PII = "pii"
@@ -51,7 +51,7 @@ class _Rule:
     severity: str
     pattern: re.Pattern
     group: int = 0
-    validator: Optional[Callable[[str], bool]] = None
+    validator: Callable[[str], bool] | None = None
 
 
 def _entropy(s: str) -> float:
@@ -115,7 +115,7 @@ _RULES: list[_Rule] = [
     _Rule("private_key_block", CREDENTIAL,
           re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY(?: BLOCK)?-----")),
     _Rule("url_with_credentials", CREDENTIAL,
-          re.compile(r"\b[a-z][a-z0-9+.\-]*://[^\s:/@'\"]+:[^\s/@'\"]{3,}@[^\s'\"]+", re.I)),
+          re.compile(r"\b[a-z][a-z0-9+.\-]*://[^\s:/@'\"]+:[^\s/@'\"]{3,}@[^\s'\"]+", re.IGNORECASE)),
     _Rule("bearer_token", CREDENTIAL,
           re.compile(r"(?i)\bbearer\s+([A-Za-z0-9_\-\.=]{20,})"), group=1,
           validator=_high_entropy_value),
@@ -157,7 +157,7 @@ def scan(text: str, salt: str = "codelens") -> list[Finding]:
     return sorted(kept, key=lambda f: f.start)
 
 
-def redact(text: str, findings: Optional[Iterable[Finding]] = None) -> str:
+def redact(text: str, findings: Iterable[Finding] | None = None) -> str:
     """Replace each finding with an identifier-safe placeholder (``REDACTED_EMAIL``).
 
     The placeholder contains only ``[A-Z_]`` so a redacted string literal stays a valid

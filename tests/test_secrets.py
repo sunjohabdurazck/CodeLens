@@ -8,7 +8,7 @@ import ast
 
 import pytest
 
-from codelens.security.secrets import CREDENTIAL, PII, process_record, redact, scan
+from codelens.security.secrets import CREDENTIAL, process_record, redact, scan
 
 
 def _fake(prefix: str, body: str, n: int) -> str:

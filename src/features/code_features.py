@@ -3,6 +3,7 @@ Code-side feature extraction.
 """
 import ast
 
+
 def extract_code_features(code: str, language: str = "python") -> dict:
     features = {
         "char_length": len(code),

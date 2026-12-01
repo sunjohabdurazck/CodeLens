@@ -6,8 +6,8 @@ ordinal) after a calibration round on 20 items that is *excluded* from analysis.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from itertools import combinations
-from typing import Optional, Sequence
 
 import numpy as np
 from scipy import stats as sps
@@ -15,7 +15,7 @@ from sklearn.linear_model import RidgeCV
 from sklearn.model_selection import GroupKFold, cross_val_predict
 
 
-def cohen_kappa(a: Sequence[int], b: Sequence[int], weights: Optional[str] = "quadratic") -> float:
+def cohen_kappa(a: Sequence[int], b: Sequence[int], weights: str | None = "quadratic") -> float:
     """Weighted kappa for ordinal ratings (quadratic by default); pass weights=None for nominal."""
     from sklearn.metrics import cohen_kappa_score
     return float(cohen_kappa_score(a, b, weights=weights))

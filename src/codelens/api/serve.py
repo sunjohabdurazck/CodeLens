@@ -1,6 +1,5 @@
 """Local scoring server (fixes: pickle-unsafe torch.load, unbounded 0-10 output, silent missing checkpoint, no versioning).
 Binds to 127.0.0.1 only; never logs prompt text."""
-import hashlib, os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 

@@ -14,7 +14,7 @@ import csv
 import random
 from pathlib import Path
 
-from src.config import TRAIN_FRAC, VAL_FRAC, TEST_FRAC, RANDOM_SEED
+from src.config import RANDOM_SEED, TRAIN_FRAC, VAL_FRAC
 
 
 def split_rows(rows: list, train_frac: float, val_frac: float, seed: int = RANDOM_SEED):

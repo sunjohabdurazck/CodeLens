@@ -25,7 +25,6 @@ import sys
 import tempfile
 from collections import Counter
 from pathlib import Path
-from typing import Optional
 
 TOOL_TIMEOUT_S = 60
 # Environment-dependent messages: whether a package is installed on the labelling machine says nothing
@@ -33,7 +32,7 @@ TOOL_TIMEOUT_S = 60
 PYLINT_DISABLE = "import-error,no-name-in-module,no-member,unused-import,wrong-import-position,missing-final-newline"
 
 
-def _run_module(module: str, args: list[str], path: Path) -> tuple[Optional[str], str]:
+def _run_module(module: str, args: list[str], path: Path) -> tuple[str | None, str]:
     try:
         res = subprocess.run([sys.executable, "-m", module, *args, str(path)], capture_output=True, text=True,
                              encoding="utf-8", errors="replace", timeout=TOOL_TIMEOUT_S)

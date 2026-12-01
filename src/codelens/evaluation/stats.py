@@ -9,7 +9,7 @@ and of M5 r=0.27 is [-0.36, 0.73]: the data cannot distinguish M4, M5, or "no si
 from __future__ import annotations
 
 import math
-from typing import Callable, Optional, Sequence
+from collections.abc import Callable, Sequence
 
 import numpy as np
 from scipy import stats as sps
@@ -22,7 +22,7 @@ def regression_metrics(y, p) -> dict:
     ss_res, ss_tot = float(np.sum(err ** 2)), float(np.sum((y - y.mean()) ** 2))
     const = np.ptp(p) < 1e-12 or np.ptp(y) < 1e-12  # correlations undefined on constant input
     return {
-        "n": int(len(y)),
+        "n": len(y),
         "mae": float(np.mean(np.abs(err))),
         "rmse": float(np.sqrt(np.mean(err ** 2))),
         "r2": float(1 - ss_res / ss_tot) if ss_tot > 0 else float("nan"),
@@ -32,10 +32,16 @@ def regression_metrics(y, p) -> dict:
 
 
 def classification_metrics(y_true, score, threshold: float = 0.5) -> dict:
-    from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score, roc_auc_score
+    from sklearn.metrics import (
+        average_precision_score,
+        f1_score,
+        precision_score,
+        recall_score,
+        roc_auc_score,
+    )
     y_true, score = np.asarray(y_true).astype(int), np.asarray(score, float)
     hard = (score >= threshold).astype(int)
-    out = {"n": int(len(y_true)), "prevalence": float(y_true.mean())}
+    out = {"n": len(y_true), "prevalence": float(y_true.mean())}
     if len(set(y_true)) == 2:
         out.update(roc_auc=float(roc_auc_score(y_true, score)), pr_auc=float(average_precision_score(y_true, score)))
     out.update(precision=float(precision_score(y_true, hard, zero_division=0)),

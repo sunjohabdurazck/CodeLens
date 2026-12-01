@@ -13,6 +13,7 @@ then run this in another terminal:
 """
 import requests
 
+
 def test_server():
     print("Testing CodeLens student server...")
     print("-" * 40)

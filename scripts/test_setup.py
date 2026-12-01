@@ -3,9 +3,9 @@
 Comprehensive setup sanity check.
 """
 
-import sys
-import subprocess
 import importlib
+import subprocess
+import sys
 from pathlib import Path
 
 

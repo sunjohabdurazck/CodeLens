@@ -1,7 +1,10 @@
 """M1 variants + trivial baselines on every gaussian target; same prediction-file format as the neural models."""
-import argparse, sys
+import argparse
 from pathlib import Path
-import pandas as pd, yaml
+
+import pandas as pd
+import yaml
+
 from codelens.models.baselines import fit_predict_m1
 
 ap = argparse.ArgumentParser()

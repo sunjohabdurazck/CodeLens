@@ -10,8 +10,8 @@ Why this replaces the single MSE regressor on one ACQP number:
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
 
 LOGVAR_MIN, LOGVAR_MAX = -6.0, 4.0
 

@@ -3,12 +3,14 @@ Train the joint teacher model.
 """
 import argparse
 import os
+
 import torch
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
 from src.models.teacher.dataset import PromptCodeACQPDataset
 from src.models.teacher.model import JointTeacherModel, get_tokenizers
+
 
 def train(args):
     device = "cuda" if torch.cuda.is_available() else "cpu"

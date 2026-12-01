@@ -3,13 +3,15 @@ Distill teacher model into prompt-only student.
 """
 import argparse
 import os
+
 import torch
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
+from src.models.student.model import PromptOnlyStudentModel
 from src.models.teacher.dataset import PromptCodeACQPDataset
 from src.models.teacher.model import JointTeacherModel, get_tokenizers
-from src.models.student.model import PromptOnlyStudentModel
+
 
 def distill(args):
     device = "cuda" if torch.cuda.is_available() else "cpu"

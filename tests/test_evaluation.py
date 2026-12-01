@@ -2,10 +2,23 @@
 import numpy as np
 import pytest
 
-from codelens.evaluation.human_validation import krippendorff_alpha_interval, pairwise_agreement
-from codelens.evaluation.stats import (correlation_ci_halfwidth, expected_calibration_error, group_bootstrap_ci, holm,
-                                       interval_coverage, mae, n_for_correlation, n_paired_difference,
-                                       paired_group_bootstrap, regression_metrics, trivial_baselines)
+from codelens.evaluation.human_validation import (
+    krippendorff_alpha_interval,
+    pairwise_agreement,
+)
+from codelens.evaluation.stats import (
+    correlation_ci_halfwidth,
+    expected_calibration_error,
+    group_bootstrap_ci,
+    holm,
+    interval_coverage,
+    mae,
+    n_for_correlation,
+    n_paired_difference,
+    paired_group_bootstrap,
+    regression_metrics,
+    trivial_baselines,
+)
 from codelens.models.baselines import fit_predict_m1
 
 

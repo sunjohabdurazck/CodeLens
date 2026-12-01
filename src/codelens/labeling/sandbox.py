@@ -24,7 +24,6 @@ import sys
 import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Optional
 
 IMAGE = "codelens-sandbox:latest"  # build: docker build -f docker/sandbox.Dockerfile -t codelens-sandbox:latest .
 
@@ -33,9 +32,9 @@ IMAGE = "codelens-sandbox:latest"  # build: docker build -f docker/sandbox.Docke
 class ExecResult:
     outcome: str  # pass | fail | syntax_error | runtime_error | timeout | env_error | needs_input | sandbox_error
     isolation: str  # docker | host
-    n_passed: Optional[int] = None
-    n_failed: Optional[int] = None
-    error_type: Optional[str] = None
+    n_passed: int | None = None
+    n_failed: int | None = None
+    error_type: str | None = None
     stderr_tail: str = ""
 
     def as_dict(self) -> dict:
@@ -50,7 +49,7 @@ class ExecResult:
 _ENV_ERRORS = ("ModuleNotFoundError", "ImportError", "FileNotFoundError", "PermissionError")
 
 
-def _classify(returncode: int, stderr: str, timed_out: bool) -> tuple[str, Optional[str]]:
+def _classify(returncode: int, stderr: str, timed_out: bool) -> tuple[str, str | None]:
     if timed_out:
         return "timeout", "TimeoutExpired"
     if returncode == 0:
@@ -74,7 +73,7 @@ def _docker_cmd(workdir: str, cmd: list[str], timeout_s: int, mem_mb: int) -> li
             IMAGE, *cmd]
 
 
-def run_python(code: str, tests: Optional[str] = None, timeout_s: int = 10, mem_mb: int = 256,
+def run_python(code: str, tests: str | None = None, timeout_s: int = 10, mem_mb: int = 256,
                allow_unsafe_host: bool = False) -> ExecResult:
     """Run ``code`` (and optional pytest-style ``tests`` importing ``solution``) in isolation."""
     use_docker = shutil.which("docker") is not None

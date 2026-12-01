@@ -4,14 +4,16 @@ Order matters (fixes the original): extract -> secret scan/quarantine -> measure
 Nothing unscrubbed is written to disk except the quarantine COUNTS. Python-only here; other languages are
 counted in the funnel and dropped from the labelled set (no analyzer), not silently treated as zero.
 """
-import argparse, csv, hashlib, json, sys
+import argparse
+import hashlib
+import json
 from collections import Counter
 from pathlib import Path
 
 import pandas as pd
-
 from codelens.data.extract import iter_pairs
 from codelens.data.split import split_records
+
 from codelens.labeling.quality import measure_python
 from codelens.security.secrets import process_record
 

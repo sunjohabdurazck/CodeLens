@@ -13,10 +13,10 @@ import csv
 import json
 from pathlib import Path
 
-from src.config import DEDUP_JACCARD_THRESHOLD, PAIRS_RAW, INTERIM_DIR
-from src.mining.filter_pairs import iter_pairs
-from src.mining.filter_classifier import train as train_classifier
+from src.config import DEDUP_JACCARD_THRESHOLD, INTERIM_DIR, PAIRS_RAW
 from src.mining.deduplicate import deduplicate
+from src.mining.filter_classifier import train as train_classifier
+from src.mining.filter_pairs import iter_pairs
 from src.mining.remove_pii import scrub_pair
 
 

@@ -9,9 +9,10 @@ the smoke-test conversations in the README for pipeline testing without
 real internet access.
 """
 
-from datasets import load_dataset
 import json
 from pathlib import Path
+
+from datasets import load_dataset
 
 
 def download_sample():

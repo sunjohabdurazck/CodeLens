@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from transformers import AutoTokenizer
 
-from src.models.student.model import PromptOnlyStudentModel, PROMPT_ENCODER
+from src.models.student.model import PROMPT_ENCODER, PromptOnlyStudentModel
 
 CHECKPOINT_PATH = "src/models/student/checkpoints/student.pt"
 MAX_LENGTH = 256

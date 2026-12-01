@@ -18,7 +18,6 @@ import numpy as np
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import KFold, cross_val_predict
 
-
 PROMPT_FEATURE_KEYS = [
     "char_length", "word_count", "sentence_count", "avg_word_length",
     "has_code_snippet", "specificity_marker_count", "ambiguity_marker_count",

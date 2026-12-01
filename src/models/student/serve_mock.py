@@ -1,11 +1,10 @@
 ﻿"""
 CodeLens Mock Server - No internet required.
 """
+import random
+
 from fastapi import FastAPI
 from pydantic import BaseModel
-import random
-import math
-import re
 
 app = FastAPI(title="CodeLens Mock Server")
 

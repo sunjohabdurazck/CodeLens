@@ -18,11 +18,11 @@ from pathlib import Path
 
 import torch
 from torch.utils.data import DataLoader, Dataset
-from transformers import AutoTokenizer
 from tqdm import tqdm
+from transformers import AutoTokenizer
 
 from src.config import STUDENT_CHECKPOINT_DIR
-from src.models.student.model import PromptOnlyStudentModel, PROMPT_ENCODER
+from src.models.student.model import PROMPT_ENCODER, PromptOnlyStudentModel
 
 
 class PromptOnlyDataset(Dataset):

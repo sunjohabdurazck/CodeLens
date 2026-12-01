@@ -1,4 +1,4 @@
-from src.mining.filter_pairs import iter_pairs, is_code_request, extract_code_blocks
+from src.mining.filter_pairs import extract_code_blocks, is_code_request, iter_pairs
 
 
 def test_is_code_request():

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Ablation study runner (M1-M5).
 
@@ -12,7 +11,7 @@ import json
 import logging
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from src.eval.metrics import compute_metrics
 
@@ -20,7 +19,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
 
-def load_split(path: str) -> List[Dict[str, str]]:
+def load_split(path: str) -> list[dict[str, str]]:
     """Charge un fichier CSV et retourne une liste de dictionnaires (une entrée par ligne)."""
     csv_path = Path(path)
     if not csv_path.is_file():
@@ -35,7 +34,7 @@ def load_split(path: str) -> List[Dict[str, str]]:
     return rows
 
 
-def run_ablation(test_path: str, predictions: Dict[str, List[float]]) -> Dict[str, Any]:
+def run_ablation(test_path: str, predictions: dict[str, list[float]]) -> dict[str, Any]:
     """
     Calcule les métriques pour chaque ensemble de prédictions (M1, M2, ...).
 
@@ -58,7 +57,7 @@ def run_ablation(test_path: str, predictions: Dict[str, List[float]]) -> Dict[st
     if not predictions:
         raise ValueError("Le dictionnaire de prédictions est vide.")
 
-    results: Dict[str, Any] = {}
+    results: dict[str, Any] = {}
     for name, y_pred in predictions.items():
         if len(y_pred) != len(y_true):
             raise AssertionError(

@@ -1,9 +1,21 @@
 """Evaluate all prediction files ONCE against the test split and write ledger rows. Run only after tagging prereg-v1."""
-import argparse, glob, json
+import argparse
+import glob
 from pathlib import Path
-import numpy as np, pandas as pd, yaml
+
+import numpy as np
+import pandas as pd
+import yaml
+
 from codelens.evaluation.ledger import Ledger
-from codelens.evaluation.stats import (group_bootstrap_ci, holm, mae, paired_group_bootstrap, regression_metrics, trivial_baselines)
+from codelens.evaluation.stats import (
+    group_bootstrap_ci,
+    holm,
+    mae,
+    paired_group_bootstrap,
+    regression_metrics,
+    trivial_baselines,
+)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", default="data/processed/dataset.csv"); ap.add_argument("--preds", required=True)

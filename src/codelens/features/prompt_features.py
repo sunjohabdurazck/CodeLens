@@ -11,9 +11,9 @@ import re
 import numpy as np
 
 _SPEC = re.compile(r"\b(must|should|shall|return(s)?|input|output|parameter|argument|constraint|edge case|"
-                   r"example|e\.g\.|for instance|raise|exception|time complexity|O\(|unit test|type hint)\b", re.I)
-_VAGUE = re.compile(r"\b(something|somehow|maybe|kind of|sort of|etc\.?|whatever|stuff|thing|some)\b", re.I)
-_LANG = re.compile(r"\b(python|javascript|typescript|java|c\+\+|c#|go|rust|php|ruby|kotlin|swift|sql|bash)\b", re.I)
+                   r"example|e\.g\.|for instance|raise|exception|time complexity|O\(|unit test|type hint)\b", re.IGNORECASE)
+_VAGUE = re.compile(r"\b(something|somehow|maybe|kind of|sort of|etc\.?|whatever|stuff|thing|some)\b", re.IGNORECASE)
+_LANG = re.compile(r"\b(python|javascript|typescript|java|c\+\+|c#|go|rust|php|ruby|kotlin|swift|sql|bash)\b", re.IGNORECASE)
 
 FEATURE_NAMES = [
     "log_chars", "log_words", "n_sentences", "avg_word_len", "has_code_block", "n_spec_markers", "n_vague_markers",
