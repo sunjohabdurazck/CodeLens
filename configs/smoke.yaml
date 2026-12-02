@@ -1,0 +1,8 @@
+seeds: [11]
+models:
+  prompt_encoder: distilbert-base-uncased
+  code_encoder: microsoft/codebert-base
+train: {max_len: 256, batch_size: 8, epochs: 1, lr: 3.0e-5, weight_decay: 0.01, patience: 1, head_hidden: 256, kd_lambda: 0.5, oof_folds: 3}
+targets:
+  maintainability: {kind: gaussian, col: maintainability_index}
+  security_risk: {kind: gaussian, col: security_risk_level}
