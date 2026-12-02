@@ -8,6 +8,10 @@ src/codelens.egg-info/requires.txt
 src/codelens.egg-info/top_level.txt
 src/codelens/api/__init__.py
 src/codelens/api/serve.py
+src/codelens/data/__init__.py
+src/codelens/data/dedup.py
+src/codelens/data/extract.py
+src/codelens/data/split.py
 src/codelens/distillation/__init__.py
 src/codelens/evaluation/__init__.py
 src/codelens/evaluation/human_validation.py
