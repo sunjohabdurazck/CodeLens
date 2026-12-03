@@ -1,1 +1,4 @@
-.secrets.baseline
+741f1eb32d1ed00b64f5850984c6b26d60dc71f7:.secrets.baseline:generic-api-key:130
+741f1eb32d1ed00b64f5850984c6b26d60dc71f7:.secrets.baseline:generic-api-key:137
+5f7ba9ee78f9d4b39184ce849e205ed3dabe21aa:tests/test_mining_stage1.py:generic-api-key:13
+94058ea80847e08755e7582bbdbfe81f2f63f759:tests/test_mining_stage1.py:generic-api-key:13
