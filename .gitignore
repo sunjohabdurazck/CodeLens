@@ -17,3 +17,9 @@ extension/dist/
 extension/out/
 .ipynb_checkpoints/
 quarantine/
+
+# research data and run logs (never commit)
+data/*
+!data/README.md
+build_b.log
+build_b.pid

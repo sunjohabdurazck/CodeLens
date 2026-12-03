@@ -39,3 +39,14 @@ No test-set peeking; hyper-parameters chosen on val/inner-CV only. Failed or neg
 
 ## Deviations log
 (append dated entries here; every deviation must be disclosed in the thesis)
+
+## Amendment v2 (effective freeze tag: prereg-v2)
+Deviation log: tag prereg-v1 was created earlier, before this confirmatory plan was finalised. It does not freeze the analysis below and was not moved. The analysis is frozen by tag prereg-v2, created before any model scored the confirmatory data.
+Confirmatory set: WildChat sample B (seed 14, conversations disjoint from sample A). After removing users present in A (1,908 -> 1,305 rows) and 11 near-duplicate prompts (similarity >= 0.8; no near-duplicate code), n = 1,294 rows, 736 groups, 224 positives for "any Bandit finding" (17.3%). See docs/confirmatory_manifest.json (SHA-256 of the data file).
+Training data: all 672 rows of sample A. Exploration on A (n=572, 94 positives): TF-IDF AUC 0.726 [0.664, 0.786]; keyword rule 0.684 [0.612, 0.753]; paired difference +0.043 [-0.021, +0.107]; excluding B113-only 0.678 vs 0.617, difference +0.061 [-0.026, +0.150].
+H1: TF-IDF AUC for "any finding" > 0.5 (lower bound of the 95% group-bootstrap CI > 0.5).
+H2: TF-IDF AUC exceeds the keyword rule's, "any finding" (paired group bootstrap).
+H3: same as H2 on records excluding those whose only finding is B113. H2 and H3 are Holm-corrected together.
+Expected precision (rough, not a power calculation): AUC interval half-width about 0.04-0.05; the H2/H3 intervals may be as wide as the effect seen in exploration, so an inconclusive result is realistic and will be reported as such.
+Limitations: user-level filtering removed about 32% of candidate rows and biases B toward users absent from A; one generator family; Bandit "any finding" includes low-severity rules; no tests exist, so nothing here measures correctness.
+Frozen files: configs/frozen_confirmatory.yaml, scripts/confirmatory_eval.py, docs/confirmatory_manifest.json, this file. The script refuses to run if any differs from the tag.

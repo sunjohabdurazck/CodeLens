@@ -1,0 +1,7 @@
+train_data: data/processed/dataset.csv
+confirm_data: data/processed_b/confirmatory.csv
+tfidf: {ngram_range: [1, 2], min_df: 3, sublinear_tf: true}
+logreg: {C: 1.0, class_weight: balanced, max_iter: 2000}
+keyword_regex: '\b(http|https|url|api|request|requests|website|web|scrape|download|fetch|endpoint)\b'
+n_boot: 2000
+seed: 1
