@@ -59,3 +59,9 @@
 - WildChat-1M (Hugging Face `allenai/WildChat-1M`, main branch) revision at check time, 3 Dec 2026: `7d6490e462285cf85d91eabea0f9a954fbddcd1f`. The `datasets` library reported version 0.0.0, so this hash is the reference.
 - Sample A file downloaded: 2026-12-02. Sample B file downloaded: 2026-12-03.
 - Quarantine precision: some `generic_secret_assignment` quarantines may be placeholder passwords rather than real secrets; precision has not been measured.
+
+### Sample C (second confirmatory test, seed 15)
+- Source: WildChat-1M, seeded random sample of 150,000 conversations; 114,396 after removing conversations already used in A or B.
+- Extracted prompt/code pairs: 5,908; kept after filtering: 1,673; records quarantined for credential-like strings: 35 (findings by kind in docs/funnel_sample_C.json).
+- Confirmatory subset: 862 rows after removing users present in A or B; 845 after removing near-duplicate prompts (16) and code (1); 516 groups; 144 positives for "any Bandit finding" (17.0%).
+- The user filter removed about 49% of rows and 48% of positives, so the positive rate is similar before and after; the user mix is still biased toward users absent from A and B.

@@ -26,3 +26,6 @@ build_b.pid
 
 extension/node_modules/
 extension/dist/
+
+*.log
+*.pid
