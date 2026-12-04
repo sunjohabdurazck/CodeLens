@@ -23,3 +23,6 @@ data/*
 !data/README.md
 build_b.log
 build_b.pid
+
+extension/node_modules/
+extension/dist/
