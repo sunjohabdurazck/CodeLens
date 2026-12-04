@@ -1,0 +1,26 @@
+EXPLORATORY (not preregistered): n=1866 groups=1019 positives=318
+
+OOF AUC, any finding (5-fold grouped CV x 5 repeats, group-bootstrap 95% CI)
+  TF-IDF               0.753 [0.718, 0.784]
+  keyword count        0.628 [0.581, 0.670]
+  log length           0.516 [0.473, 0.560]
+  TF-IDF+kw+length     0.748 [0.714, 0.781]
+
+Paired difference, TF-IDF minus other (positive = TF-IDF better)
+  vs keyword count      +0.125 [+0.080, +0.172]
+  vs log length         +0.237 [+0.185, +0.283]
+  vs TF-IDF+kw+length   +0.005 [-0.003, +0.012]
+
+Lift when flagging the highest-scoring prompts
+  top 10%: precision 0.473 vs base rate 0.170 (lift 2.78x)
+  top 20%: precision 0.408 vs base rate 0.170 (lift 2.39x)
+
+Per-rule AUC of the any-finding TF-IDF model (rules with >= 20 positives)
+  B113: n= 97  AUC 0.793 [0.742, 0.845]
+  B311: n= 84  AUC 0.695 [0.629, 0.755]
+  B105: n= 45  AUC 0.738 [0.641, 0.818]
+
+Excluding records whose only finding is B113
+  TF-IDF               0.729 [0.687, 0.767]
+  keyword count        0.568 [0.519, 0.613]
+  log length           0.518 [0.469, 0.563]
