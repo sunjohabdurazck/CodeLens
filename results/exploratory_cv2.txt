@@ -1,0 +1,20 @@
+EXPLORATORY: n=1866 positives=318 base rate=0.170 base-rate Brier=0.141
+word       AUC 0.746 [0.709, 0.777]  PR-AUC 0.386  Brier 0.129  ECE 0.052
+word+char  AUC 0.769 [0.733, 0.800]  PR-AUC 0.426  Brier 0.124  ECE 0.047
+word+char minus word, AUC: +0.023 [+0.015, +0.032]
+
+Precision when flagging the top-scoring prompts (rank-based, no threshold tuning)
+  top 10%: precision 0.516  recall 0.302
+  top 20%: precision 0.432  recall 0.506
+  top 30%: precision 0.365  recall 0.642
+
+Recall by Bandit rule when flagging the top 20% (rules with >= 20 positives)
+  B113: n= 97  recall 0.691
+  B311: n= 84  recall 0.429
+  B105: n= 45  recall 0.578
+
+AUC by task type (any finding)
+  api_integration      n= 122 pos= 47  AUC 0.690 [0.583, 0.789]
+  debugging            n= 355 pos= 67  AUC 0.761 [0.685, 0.824]
+  function_generation  n= 241 pos= 48  AUC 0.735 [0.645, 0.813]
+  other                n= 992 pos=140  AUC 0.753 [0.702, 0.798]
