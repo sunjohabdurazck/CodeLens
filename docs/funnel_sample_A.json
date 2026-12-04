@@ -1,0 +1,19 @@
+{
+  "funnel": {
+    "pairs_extracted": 2528,
+    "dropped_lang_non_python": 1338,
+    "dropped_context_dependent": 196,
+    "dropped_lang_unknown": 263,
+    "kept": 672,
+    "dropped_tool_failure": 11,
+    "dropped_syntax_error": 32,
+    "quarantined_secret": 16
+  },
+  "quarantine_by_kind": {
+    "generic_secret_assignment": 14,
+    "openai_key": 5,
+    "google_api_key": 1,
+    "huggingface_token": 2,
+    "meta_access_token": 2
+  }
+}
