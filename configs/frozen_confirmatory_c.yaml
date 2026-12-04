@@ -1,0 +1,10 @@
+train_data: [data/processed/dataset.csv, data/processed_b/confirmatory.csv]
+confirm_data: data/processed_c/confirmatory.csv
+word: {ngram_range: [1, 2], min_df: 3, sublinear_tf: true}
+char: {analyzer: char_wb, ngram_range: [3, 5], min_df: 3, sublinear_tf: true}
+logreg: {C: 1.0, max_iter: 2000}
+keyword_regex: '\b(http|https|url|api|request|requests|website|web|scrape|download|fetch|endpoint)\b'
+hurdle_auc: 0.60
+top_fracs: [0.1, 0.2, 0.3]
+n_boot: 2000
+seed: 1

@@ -1,0 +1,10 @@
+{
+  "rows_before": 1673,
+  "after_user_filter": 862,
+  "dropped_prompt_dups": 16,
+  "dropped_code_dups": 1,
+  "final_rows": 845,
+  "any_finding_positives": 144,
+  "groups": 516,
+  "sha256": "a3cafa7347056af07389c2af13bc0c51dd2a86450073082dd94ae97296209eef"
+}

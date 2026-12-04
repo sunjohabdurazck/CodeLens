@@ -50,3 +50,15 @@ H3: same as H2 on records excluding those whose only finding is B113. H2 and H3 
 Expected precision (rough, not a power calculation): AUC interval half-width about 0.04-0.05; the H2/H3 intervals may be as wide as the effect seen in exploration, so an inconclusive result is realistic and will be reported as such.
 Limitations: user-level filtering removed about 32% of candidate rows and biases B toward users absent from A; one generator family; Bandit "any finding" includes low-severity rules; no tests exist, so nothing here measures correctness.
 Frozen files: configs/frozen_confirmatory.yaml, scripts/confirmatory_eval.py, docs/confirmatory_manifest.json, this file. The script refuses to run if any differs from the tag.
+
+## Amendment v3 (effective freeze tag: prereg-v3): confirmatory test of the final model on WildChat sample C
+Deviation log (4 Dec 2026): a git tag named prereg-v3 was created by mistake before sample C had been filtered and before this amendment was committed. It pointed at commit a40b4c3, which contains none of the frozen files; no sample C data had been filtered or scored. It was never pushed; it was deleted and re-created on the commit containing this amendment.
+Sample C (seed 15) has conversations disjoint from A and B. It was built after the prereg-v2 results were known.
+Confirmatory set: 1673 rows after the build; 862 after removing users present in A or B; 16 rows with near-duplicate prompts and 1 with near-duplicate code (similarity >= 0.8, versus A and B) removed; final n = 845 rows, 516 groups, 144 positives for "any Bandit finding". See docs/confirmatory_c_manifest.json.
+Primary model: word (1-2 gram) + char_wb (3-5 gram) TF-IDF, min_df 3, sublinear tf, unweighted logistic regression (C=1), trained on all rows of sample A (672) and the confirmatory subset of B (1,294). It was chosen over a word-only model in exploratory pooled CV (AUC 0.769 vs 0.746; paired +0.023 [+0.015, +0.032]). That was a selection among two variants on the same data, so it is optimistic and is tested here.
+H1: the primary model's AUC for "any finding" has a 95% group-bootstrap lower bound above 0.60.
+H2a/H2b/H3: the primary model beats (paired group bootstrap on AUC) the keyword count rule, a log-length logistic regression, and the prereg-v2 word-only balanced model trained on the same data. Holm correction over these three.
+Descriptive only: Brier score versus the constant training-prevalence predictor, ECE, top-10/20/30% precision and recall, per-rule recall at the top 20% (rules with >= 20 positives), AUC excluding B113-only records.
+Not claimed: per-task results, correctness, maintainability, other generators, or that Bandit findings are real vulnerabilities.
+Limitations: user-level filtering biases C toward users absent from A and B; one generator family; Bandit "any finding" includes low-severity rules; one generation per prompt.
+Frozen files: configs/frozen_confirmatory_c.yaml, scripts/confirmatory_eval_c.py, docs/confirmatory_c_manifest.json, this file. The script refuses to run if any differs from tag prereg-v3.
