@@ -4,7 +4,7 @@
 **Collection.** Random sample (seeded) — not first-N streaming. 
 **Filtering funnel.** per-stage counts are in docs/funnel_sample_A.json and docs/funnel_sample_B.json (copied from the build output; counts only).
 **Privacy.** `security/secrets.py` quarantine/redact; counts by kind included below; raw text never published; no explicit language filter (the English request-keyword filter in extract.py removes most non-English prompts); `toxic=True` excluded.
-**Labels.** Dimensions (not a composite): pass_rate (k/n of hidden tests, n_gen), maintainability_index (radon), pylint_native_score, cc_mean/max, security_risk_level (bandit ordinal 0-3), reliability (variance/agreement across n_gen). Tool failures = missing, never 0. Execution-only label for observational data = weak signal, stated as such.
+**Labels.** Dimensions (not a composite): pass_rate (not available in the observational data; planned for a controlled set), maintainability_index (radon), pylint_native_score, cc_mean/max, security_risk_level (bandit ordinal 0-3), reliability (variance/agreement across n_gen). Tool failures = missing, never 0. Execution-only label for observational data = weak signal, stated as such.
 **Splits.** group-aware (conversation, user hash, prompt cluster, code cluster); seed/hashes in `data/processed/split_manifest.json`.
 **Known limitations.** Generator = OpenAI models in WildChat (confound); Python only for tests; heuristic language/task labels; benchmarks may be in generator training data; English-dominant.
 **Intended use.** Research on pre-generation estimation of code outcomes. **Not** for judging individual developers, or as evidence of functional correctness of any specific code.
@@ -53,3 +53,9 @@
 4. **Bandit specificity:** "Any finding" includes low-severity rules (e.g., B113 missing timeout). Results excluding B113-only are reported separately.
 5. **No hidden tests:** This pipeline does not evaluate whether generated code is functionally *correct* — only whether it is maintainable and free of common security smells. Step 9 (controlled generation with hidden tests) would be required to measure pass rate.
 6. **Ceiling effect on maintainability:** 38% of records have maintainability_index = 100 (Radon's cap for short snippets), making it a length-dominated metric (Spearman −0.73 with LOC).
+
+
+## Provenance
+- WildChat-1M (Hugging Face `allenai/WildChat-1M`, main branch) revision at check time, 3 Dec 2026: `7d6490e462285cf85d91eabea0f9a954fbddcd1f`. The `datasets` library reported version 0.0.0, so this hash is the reference.
+- Sample A file downloaded: 2026-12-02. Sample B file downloaded: 2026-12-03.
+- Quarantine precision: some `generic_secret_assignment` quarantines may be placeholder passwords rather than real secrets; precision has not been measured.
