@@ -1,0 +1,21 @@
+n=845 positives=144 base rate=0.170
+AUC primary        0.784 [0.736, 0.829]
+AUC previous_word  0.759 [0.707, 0.806]
+AUC length         0.516 [0.460, 0.573]
+AUC keyword        0.606 [0.559, 0.654]
+H1 (primary AUC lower bound > hurdle): SUPPORTED
+H2a keyword: diff +0.178 [+0.129, +0.228] p=0.000
+H2b length: diff +0.268 [+0.200, +0.338] p=0.000
+H3 previous_word: diff +0.025 [+0.011, +0.040] p=0.001
+Holm: {'H2a keyword': {'p_raw': 0.0004997501249375312, 'p_adj': 0.0014992503748125937, 'reject': True}, 'H2b length': {'p_raw': 0.0004997501249375312, 'p_adj': 0.0014992503748125937, 'reject': True}, 'H3 previous_word': {'p_raw': 0.001, 'p_adj': 0.0014992503748125937, 'reject': True}}
+
+Descriptive (no hypothesis tests)
+Brier primary=0.123 constant-baseline=0.141 ECE=0.051
+top 10%: precision 0.440 recall 0.257
+top 20%: precision 0.438 recall 0.514
+top 30%: precision 0.372 recall 0.653
+rule B113: n=39 recall at top 20% = 0.692
+rule B311: n=39 recall at top 20% = 0.590
+rule B105: n=25 recall at top 20% = 0.480
+excluding B113-only, AUC primary: 0.759 [0.708, 0.810]
+excluding B113-only, AUC keyword: 0.556 [0.515, 0.605]
